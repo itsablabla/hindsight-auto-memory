@@ -27,6 +27,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:package": "npm run build && node scripts/smoke-package.mjs",
+    "test:live": "npm run build && node scripts/verify-live.mjs",
     "example": "npm run build && node examples/basic.mjs",
     "prepublishOnly": "npm test && npm run clean && npm run build"
   },

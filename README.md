@@ -157,6 +157,16 @@ npm run build
 npm run test:package
 ```
 
+To verify save and recall against a real Hindsight deployment:
+
+```sh
+export HINDSIGHT_API_URL=https://your-hindsight-api.example.com
+export HINDSIGHT_API_KEY=hsk_your_key # omit for an unauthenticated server
+npm run test:live
+```
+
+The live test creates a unique bank, saves a unique code, recalls it in a separate turn, and deletes only that temporary bank.
+
 ## Release
 
 Update the version, commit the result, and publish from a clean checkout:
