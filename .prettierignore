@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+hindsight/
+package-lock.json
+.package-smoke-*/

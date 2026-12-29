@@ -1,0 +1,68 @@
+{
+  "name": "hindsight-auto-memory",
+  "version": "0.1.0",
+  "description": "Framework-neutral automatic Hindsight memory for Node.js agents",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write . --ignore-unknown",
+    "format:check": "prettier --check . --ignore-unknown",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:package": "npm run build && node scripts/smoke-package.mjs",
+    "example": "npm run build && node examples/basic.mjs",
+    "prepublishOnly": "npm test && npm run clean && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@vectorize-io/hindsight-client": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vectorize-io/hindsight-client": "^1.4.1",
+    "prettier": "^3.10.3",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "esbuild": ">=0.28.1 <0.29.0"
+  },
+  "keywords": [
+    "hindsight",
+    "node",
+    "typescript",
+    "memory",
+    "agents",
+    "llm",
+    "long-term-memory"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itsablabla/hindsight-auto-memory.git"
+  },
+  "homepage": "https://github.com/itsablabla/hindsight-auto-memory",
+  "bugs": {
+    "url": "https://github.com/itsablabla/hindsight-auto-memory/issues"
+  },
+  "license": "MIT"
+}
