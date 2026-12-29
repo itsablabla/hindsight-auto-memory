@@ -1,7 +1,7 @@
 {
   "name": "hindsight-auto-memory",
-  "version": "0.1.0",
-  "description": "Framework-neutral automatic Hindsight memory for Node.js agents",
+  "version": "0.2.0",
+  "description": "Complete, fast, reliable automatic Hindsight memory for Node.js agents",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "type": "module",
@@ -29,13 +29,15 @@
     "test:package": "npm run build && node scripts/smoke-package.mjs",
     "test:live": "npm run build && node scripts/verify-live.mjs",
     "example": "npm run build && node examples/basic.mjs",
-    "prepublishOnly": "npm test && npm run clean && npm run build"
+    "prepublishOnly": "npm test && npm run clean && npm run build",
+    "example:full": "npm run build && node examples/full.mjs",
+    "test:live:full": "npm run build && node scripts/verify-live-full.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "peerDependencies": {
-    "@vectorize-io/hindsight-client": ">=1.0.0"
+    "@vectorize-io/hindsight-client": ">=1.4.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

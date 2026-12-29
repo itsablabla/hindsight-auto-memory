@@ -40,8 +40,8 @@ try {
   );
   await writeFile(
     `${consumer}/index.mjs`,
-    `import { formatMemories, withHindsightMemory } from "hindsight-auto-memory";\n` +
-      `if (typeof withHindsightMemory !== "function" || typeof formatMemories !== "function") {\n` +
+    `import { formatMemories, withHindsightMemory, createHindsightMemory, createHindsightClients } from "hindsight-auto-memory";\n` +
+      `if ([formatMemories, withHindsightMemory, createHindsightMemory, createHindsightClients].some((value) => typeof value !== "function")) {\n` +
       `  throw new Error("Published package exports are incomplete");\n` +
       `}\n` +
       `console.log("Published package imports successfully");\n`,

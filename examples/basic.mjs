@@ -10,7 +10,7 @@ if (!message) {
 const client = new HindsightClient({
   baseUrl: process.env.HINDSIGHT_API_URL ?? "http://localhost:8888",
   apiKey: process.env.HINDSIGHT_API_KEY,
-  userAgent: "hindsight-auto-memory-example/0.1.0",
+  userAgent: "hindsight-auto-memory-example/0.2.0",
 });
 
 const run = withHindsightMemory(

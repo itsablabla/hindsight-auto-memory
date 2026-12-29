@@ -10,7 +10,7 @@ if (!baseUrl) {
 const client = new HindsightClient({
   baseUrl,
   apiKey: process.env.HINDSIGHT_API_KEY,
-  userAgent: "hindsight-auto-memory-live-verification/0.1.0",
+  userAgent: "hindsight-auto-memory-live-verification/0.2.0",
 });
 const bankId = `hindsight-auto-memory-it-${randomUUID()}`;
 const verificationCode = `ham-${randomUUID()}`;

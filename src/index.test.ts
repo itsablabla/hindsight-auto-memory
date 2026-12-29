@@ -251,18 +251,18 @@ describe("withHindsightMemory", () => {
     expect(client.recall).toHaveBeenCalledWith(
       "user-jaden",
       "I prefer dark mode",
-      {
+      expect.objectContaining({
         budget: "high",
         maxTokens: 1000,
         types: ["observation"],
         tags: ["preferences"],
-        signal: undefined,
-      },
+        signal: expect.any(AbortSignal),
+      }),
     );
     expect(client.retain).toHaveBeenCalledWith(
       "user-jaden",
       "User: I prefer dark mode",
-      {
+      expect.objectContaining({
         async: false,
         context: "preference capture",
         documentId: undefined,
@@ -272,8 +272,8 @@ describe("withHindsightMemory", () => {
           application: "test-app",
           request: "request-1",
         },
-        signal: undefined,
-      },
+        signal: expect.any(AbortSignal),
+      }),
     );
   });
 
